@@ -24,6 +24,14 @@ def mostra(fatte):
 
 print(f'[{barra]} {percentuale:.1%}')
 print(f'Fatte: {fatte}/{TOTALE} | Mancanti: {mancanti}')
+giorni_rimasti = (DATA_FINE - date.today()).days
+    if giorni_rimasti > 0 and mancanti > 0:
+        al_giorno = mancanti / giorni_rimasti
+        print(f"Per finire entro il {DATA_FINE}: {al_giorno:.1f} lezioni al giorno")
+    elif mancanti == 0:
+        print("Hai finito il corso!")
+    else:
+        print("La data di fine è già passata.")
 
 fatte = carica()
 if len(sys.argv) > 1 and sys.argv[1] == '+':
@@ -32,5 +40,3 @@ if len(sys.argv) > 1 and sys.argv[1] == '+':
     salva(fatte)
 
 mostra(fatte)
-
-
